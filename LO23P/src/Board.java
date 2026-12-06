@@ -843,42 +843,46 @@ public class Board {
 	//
 	public void handleBoardClick(int row, int col) {
 
-	    if (currentPlayerIndex < 0 || row < 0 || row >= numRows || col < 0 || col >= numColumns) {
-	        return;
-	    }
+		if (currentPlayerIndex < 0 || row < 0 || row >= numRows || col < 0 || col >= numColumns) {
+			return;
+		}
 
-	    Player current = players.get(currentPlayerIndex);
+		Player current = players.get(currentPlayerIndex);
 
-	    //if it is not the human's turn, ignore clicks
-	    if (!current.isHuman() || humanTurnFinished) {
-	        JOptionPane.showMessageDialog(boardPanel, "It is not time to move.");
-	        return;
-	    }
+		// if it is not the human's turn, ignore clicks
+		if (!current.isHuman() || humanTurnFinished) {
+			JOptionPane.showMessageDialog(boardPanel, "It is not time to move.");
+			return;
+		}
 
-	    BoardCell clicked = grid[row][col];
+		BoardCell clicked = grid[row][col];
 
-	    //by clicking on any cell in a room, that room center is selected
-	    if (clicked.isRoom()) {
-	        Room room = getRoom(clicked);
-	        if (room != null && room.getCenterCell() != null) {
-	            clicked = room.getCenterCell();
-	            showSuggestionDialog(room.getName());
-	        }
-	    }
+		// clicking any cell in a room selects that room's center
+		if (clicked.isRoom()) {
+			Room room = getRoom(clicked);
+			if (room != null && room.getCenterCell() != null) {
+				clicked = room.getCenterCell();
+			}
+		}
 
-	    //invalid target
-	    if (!targets.contains(clicked)) {
-	        JOptionPane.showMessageDialog(boardPanel, "That is not a valid target. Please try again.");
-	        return;
-	    }
+		// invalid target
+		if (!targets.contains(clicked)) {
+			JOptionPane.showMessageDialog(boardPanel, "That is not a valid target. Please try again.");
+			return;
+		}
 
-	    //valid target
-	    movePlayer(current, clicked);
-	    clearTargetHighlights();
+		// valid target
+		movePlayer(current, clicked);
+		clearTargetHighlights();
 
-	    if (boardPanel != null) {
-	        boardPanel.repaint();
-	    }
+		if (boardPanel != null) {
+			boardPanel.repaint();
+		}
+
+		// the player is now in a room, so they may make a suggestion
+		if (clicked.isRoom()) {
+			showSuggestionDialog(getRoom(clicked).getName());
+		}
 	}
 
 	// Set the board panel.
@@ -942,48 +946,99 @@ public class Board {
 		return this.roll;
 	}
 	//suggestion message dialog
-	public void showSuggestionDialog(String room) {
+	public void showSuggestionDialog(String roomName) {
 		suggestionDialog suggestion = new suggestionDialog();
 		Set<Card> person = new HashSet<>();
 		Set<Card> weapon = new HashSet<>();
-		
-		for (Card card: deck) {
-			if (card.getType()==CardType.PERSON) {
+		Card roomCard = null;
+
+		for (Card card : deck) {
+			if (card.getType() == CardType.PERSON) {
 				person.add(card);
-			}
-			else if (card.getType()==CardType.WEAPON) {
+			} else if (card.getType() == CardType.WEAPON) {
 				weapon.add(card);
+			} else if (card.getType() == CardType.ROOM && card.getCardName().equals(roomName)) {
+				roomCard = card;
 			}
-			
 		}
+
 		suggestion.setPersonWeaponBox(person, weapon);
-		suggestion.setCurrentRoom(room);
-		suggestion.showMessage();
+		suggestion.setCurrentRoom(roomName);
+		suggestion.showMessage(); 
+
+		if (suggestion.isSubmitted() && roomCard != null) {
+			Solution solution = new Solution(roomCard, suggestion.getSelectedPerson(), suggestion.getSelectedWeapon());
+
+			Card disproving = handleSuggestion(currentPlayerIndex, solution);
+
+			String message;
+			if (disproving == null) {
+				message = "No one could disprove your suggestion.";
+			} else {
+				message = "Your suggestion was disproved with: " + disproving.getCardName();
+			}
+			JOptionPane.showMessageDialog(boardPanel, message);
+		}
 	}
 	//accusation message dialog
 	public void showAccusationDialog() {
+
+		if (currentPlayerIndex < 0) {
+			return;
+		}
+
+		//only the human player may accuse, and only before finishing their turn
+		Player current = players.get(currentPlayerIndex);
+		if (!current.isHuman() || humanTurnFinished) {
+			JOptionPane.showMessageDialog(boardPanel, "It is not your turn to make an accusation.");
+			return;
+		}
+
 		AccusationDialog accus = new AccusationDialog();
-		Set<Room> room = new HashSet<>();
-		Set<Card> person = new HashSet<>();
-		Set<Card> weapon = new HashSet<>();
-		for (Card card: deck) {
-			if (card.getType()==CardType.PERSON) {
-				person.add(card);
+
+		Set<Card> rooms = new HashSet<>();
+		Set<Card> people = new HashSet<>();
+		Set<Card> weapons = new HashSet<>();
+
+		for (Card card : deck) {
+			if (card.getType() == CardType.ROOM) {
+				rooms.add(card);
+			} else if (card.getType() == CardType.PERSON) {
+				people.add(card);
+			} else if (card.getType() == CardType.WEAPON) {
+				weapons.add(card);
 			}
-			else if (card.getType()==CardType.WEAPON) {
-				weapon.add(card);
-			}
-			
 		}
-		for (Room r: roomMap.values()) {
-			room.add(r);
-			
-		}
-		accus.setRoom(room);
-		accus.setPerson(person);
-		accus.setWeapon(weapon);
+
+		accus.setRoom(rooms);
+		accus.setPerson(people);
+		accus.setWeapon(weapons);
 		accus.setMessage();
-		
+
+		if (!accus.isSubmitted()) {
+			return;
+		}
+
+		Solution accusation = new Solution(accus.getSelectedRoom(), accus.getSelectedPerson(),
+				accus.getSelectedWeapon());
+
+		String solutionText = answer.getPerson().getCardName() + " with the " + answer.getWeapon().getCardName()
+				+ " in the " + answer.getRoom().getCardName();
+
+		if (checkAccusation(accusation)) {
+			JOptionPane.showMessageDialog(boardPanel, "Correct! You win!\nThe solution was " + solutionText + ".");
+		} else {
+			JOptionPane.showMessageDialog(boardPanel,
+					"Incorrect. You lose.\nThe solution was " + solutionText + ".");
+		}
+
+		//the game is over either way, so the human's turn is finished
+		humanTurnFinished = true;
+		clearTargetHighlights();
+
+		if (boardPanel != null) {
+			boardPanel.repaint();
+		}
 	}
 	
 }

@@ -24,49 +24,49 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 	
-public class AccusationDialog extends JDialog{
-	
-	JPanel accusationPanel;
+public class AccusationDialog extends JDialog {
 
-	//fields for labels
-	JLabel room;
-	JLabel person;
-	JLabel weapon;
+	private JPanel accusationPanel;
 
-	//buttons
-	JButton submit;
-	JButton cancel;
+	private JLabel room;
+	private JLabel person;
+	private JLabel weapon;
 
-	//combo boxes
-	JComboBox<Room> roomBox;
-	JComboBox<Card> personBox;
-	JComboBox<Card> weaponBox;
+	private JButton submit;
+	private JButton cancel;
 
-	//constructor. It sets and initialize all the layout variables except roomBox, personBox, weaponBox that needs to be loaded from board.java
-	public AccusationDialog(){
-		
-		setTitle("Make a Accusation");
+	private JComboBox<Card> roomBox;
+	private JComboBox<Card> personBox;
+	private JComboBox<Card> weaponBox;
+
+	private boolean submitted = false;
+
+	// The combo boxes are loaded from Board using the setters below.
+	public AccusationDialog() {
+
+		setTitle("Make an Accusation");
+
 		room = new JLabel("Room");
-		person = new JLabel ("Person");
-		weapon = new JLabel ("Weapon");
-		
-		roomBox = new JComboBox();
-		personBox = new JComboBox();
-		weaponBox = new JComboBox();
-						
+		person = new JLabel("Person");
+		weapon = new JLabel("Weapon");
+
+		roomBox = new JComboBox<>();
+		personBox = new JComboBox<>();
+		weaponBox = new JComboBox<>();
+
 		submit = new JButton("Submit");
-		
+		submit.addActionListener(e -> {
+			submitted = true;
+			dispose();
+		});
+
 		cancel = new JButton("Cancel");
 		cancel.addActionListener(e -> dispose());
-		
-				
+
 		setModal(true);
-		
-		
-			
-		accusationPanel = new JPanel(new GridLayout(4,2));
-		
-		accusationPanel.add(room );
+
+		accusationPanel = new JPanel(new GridLayout(4, 2));
+		accusationPanel.add(room);
 		accusationPanel.add(roomBox);
 		accusationPanel.add(person);
 		accusationPanel.add(personBox);
@@ -74,39 +74,49 @@ public class AccusationDialog extends JDialog{
 		accusationPanel.add(weaponBox);
 		accusationPanel.add(submit);
 		accusationPanel.add(cancel);
-		
-		
-		add(accusationPanel);
-		
-		
-		pack();
-		
-	}
-	//setter for roomBox
-	public void setRoom(Set<Room> room){
-		for(Room r: room) {
-			roomBox.addItem(r);
-		}
-	}
-	//Setter for personBox
-	public void setPerson(Set<Card> person){
-		for(Card personCard: person) {
-			personBox.addItem(personCard);
-		}
-	}
-	//setter for weaponBox
-	public void setWeapon(Set<Card> card){
-		for(Card weaponCard: card) {
-			weaponBox.addItem(weaponCard);
-		}
-	}
-	//method to show the message when you click accusation button
 
-	public void setMessage(){
+		add(accusationPanel);
+		pack();
+	}
+
+	public void setRoom(Set<Card> rooms) {
+		for (Card card : rooms) {
+			roomBox.addItem(card);
+		}
+	}
+
+	public void setPerson(Set<Card> people) {
+		for (Card card : people) {
+			personBox.addItem(card);
+		}
+	}
+
+	public void setWeapon(Set<Card> weapons) {
+		for (Card card : weapons) {
+			weaponBox.addItem(card);
+		}
+	}
+
+	public boolean isSubmitted() {
+		return submitted;
+	}
+
+	public Card getSelectedRoom() {
+		return (Card) roomBox.getSelectedItem();
+	}
+
+	public Card getSelectedPerson() {
+		return (Card) personBox.getSelectedItem();
+	}
+
+	public Card getSelectedWeapon() {
+		return (Card) weaponBox.getSelectedItem();
+	}
+
+	
+	public void setMessage() {
 		pack();
 		setLocationRelativeTo(null);
 		setVisible(true);
 	}
-
-
 }

@@ -95,14 +95,7 @@ public class GameControlPanel extends JPanel {
 
 		// Make accusation button
 		makeAccus = new JButton("Make Accusation");
-		makeAccus.addMouseListener(new MouseAdapter(){
-			 
-			@Override
-			 public void mousePressed(MouseEvent e) {
-				board.showAccusationDialog();
-			 }
-		 
-		});;
+		makeAccus.addActionListener(e -> board.showAccusationDialog());
 
 		// Next button
 		next = new JButton("NEXT!");

@@ -38,6 +38,8 @@ public class suggestionDialog extends JDialog {
 	JComboBox<Card> personBox;
 	JComboBox<Card> weaponBox;
 	
+	private boolean submitted = false;
+	
 	public suggestionDialog() {
 		
 	setTitle("Make a Suggestion");
@@ -53,6 +55,10 @@ public class suggestionDialog extends JDialog {
 	
 	
 	submit = new JButton("Submit");
+	submit.addActionListener(e -> {
+		submitted = true;
+		dispose();
+	});
 	
 	cancel = new JButton("Cancel");
 	cancel.addActionListener(e -> dispose());
@@ -95,6 +101,21 @@ public class suggestionDialog extends JDialog {
 		
 		
 	}
+	public boolean isSubmitted() {
+        return submitted;
+    }
+
+    public Card getSelectedPerson() {
+        return (Card) personBox.getSelectedItem();
+    }
+
+    public Card getSelectedWeapon() {
+        return (Card) weaponBox.getSelectedItem();
+    }
+    public String getCurrentRoom() {
+    	return currentRoomField.getSelectedText();
+    }
+
 	public void showMessage() {
 		pack();
 		setLocationRelativeTo(null);
