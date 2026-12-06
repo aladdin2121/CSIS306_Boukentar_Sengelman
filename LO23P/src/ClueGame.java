@@ -42,6 +42,7 @@ public class ClueGame extends JFrame {
 		// Add the known cards panel.
 		KnownCardsPanel knownCards = new KnownCardsPanel(board.getHumanPlayer().getHand(),
 				Collections.<Card, Color>emptyMap());
+		board.setKnownCardsPanel(knownCards);
 
 		add(new JScrollPane(knownCards), BorderLayout.EAST);
 

@@ -55,6 +55,9 @@ public class Board {
 
 	private BoardPanel boardPanel;
 	private GameControlPanel controlPanel;
+	
+	private KnownCardsPanel knownCardsPanel;
+	private Map<Card, Color> seenCards = new HashMap<>();
 
 	private static final Board theInstance = new Board();
 	
@@ -87,6 +90,7 @@ public class Board {
 		try {
 			this.players.clear();
 			this.deck.clear();
+			this.seenCards.clear();
 
 			loadSetupConfig();
 			loadLayoutConfig();
@@ -637,6 +641,7 @@ public class Board {
 		if (suggestion == null || suggestingPlayerIndex < 0 || suggestingPlayerIndex >= numberOfPlayers) {
 			return null;
 		}
+		Player suggester = players.get(suggestingPlayerIndex);
 
 		// Start with the player after the suggesting player.
 		for (int i = 1; i < numberOfPlayers; i++) {
@@ -647,8 +652,13 @@ public class Board {
 
 			Card disprovingCard = currentPlayer.disproveSuggestion(suggestion);
 
-			// Return the first card that disproves the suggestion.
 			if (disprovingCard != null) {
+
+				if (suggester.isHuman()) {
+					seenCards.put(disprovingCard, currentPlayer.getColor());
+					suggester.updateSeen(disprovingCard);
+				}
+
 				return disprovingCard;
 			}
 		}
@@ -945,6 +955,18 @@ public class Board {
 	public int getRoll() {
 		return this.roll;
 	}
+	
+	public void setKnownCardsPanel(KnownCardsPanel panel) {
+		this.knownCardsPanel = panel;
+	}
+
+	public void refreshKnownCards() {
+		Player human = getHumanPlayer();
+
+		if (knownCardsPanel != null && human != null) {
+			knownCardsPanel.refresh(human.getHand(), seenCards);
+		}
+	}
 	//suggestion message dialog
 	public void showSuggestionDialog(String roomName) {
 		suggestionDialog suggestion = new suggestionDialog();
@@ -978,6 +1000,7 @@ public class Board {
 				message = "Your suggestion was disproved with: " + disproving.getCardName();
 			}
 			JOptionPane.showMessageDialog(boardPanel, message);
+			refreshKnownCards();
 		}
 	}
 	//accusation message dialog
