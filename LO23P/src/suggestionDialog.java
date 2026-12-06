@@ -1,3 +1,19 @@
+/*
+ * Class: SuggestionDialog
+ *
+ * Details:
+ * it creates the suggestion dialog window
+ *
+ * Authors: Alaa Eddine Boukentar Assefar
+ *          Sophie Sengelman-Lipps
+ *
+ * Start Date: 11/23/2026
+ *
+ * Collaborators: None
+ *
+ * Sources: None
+ */
+
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.util.Set;

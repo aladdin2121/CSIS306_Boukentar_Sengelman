@@ -960,4 +960,30 @@ public class Board {
 		suggestion.setCurrentRoom(room);
 		suggestion.showMessage();
 	}
+	//accusation message dialog
+	public void showAccusationDialog() {
+		AccusationDialog accus = new AccusationDialog();
+		Set<Room> room = new HashSet<>();
+		Set<Card> person = new HashSet<>();
+		Set<Card> weapon = new HashSet<>();
+		for (Card card: deck) {
+			if (card.getType()==CardType.PERSON) {
+				person.add(card);
+			}
+			else if (card.getType()==CardType.WEAPON) {
+				weapon.add(card);
+			}
+			
+		}
+		for (Room r: roomMap.values()) {
+			room.add(r);
+			
+		}
+		accus.setRoom(room);
+		accus.setPerson(person);
+		accus.setWeapon(weapon);
+		accus.setMessage();
+		
+	}
+	
 }

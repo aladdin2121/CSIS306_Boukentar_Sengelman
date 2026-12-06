@@ -17,6 +17,8 @@
 
 public class Room {
 
+	
+
 	private String name;
 	private BoardCell centerCell;
 	private BoardCell labelCell;
@@ -43,5 +45,9 @@ public class Room {
 
 	public void setLabelCell(BoardCell labelCell) {
 		this.labelCell = labelCell;
+	}
+	@Override
+	public String toString() {
+		return name;
 	}
 }
