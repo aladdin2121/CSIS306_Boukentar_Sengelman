@@ -1,3 +1,5 @@
+package clueGame;
+
 /*
  * Class: Board
  * 
@@ -14,7 +16,6 @@
  * 
  * Sources: None
  */
-
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -53,15 +54,19 @@ public class Board {
 	private int currentPlayerIndex = -1;
 	private boolean humanTurnFinished = true;
 
+	private boolean humanHasMovedThisTurn = false;
+	private boolean gameOver = false;
+	private Player lastDisprovingPlayer;
+
 	private BoardPanel boardPanel;
 	private GameControlPanel controlPanel;
-	
+
 	private KnownCardsPanel knownCardsPanel;
 	private Map<Card, Color> seenCards = new HashMap<>();
 
 	private static final Board theInstance = new Board();
-	
-	//die
+
+	// die
 	int roll;
 
 	private Board() {
@@ -92,10 +97,18 @@ public class Board {
 			this.deck.clear();
 			this.seenCards.clear();
 
+			this.currentPlayerIndex = -1;
+			this.humanTurnFinished = true;
+			this.humanHasMovedThisTurn = false;
+			this.gameOver = false;
+			this.lastDisprovingPlayer = null;
+
 			loadSetupConfig();
 			loadLayoutConfig();
 			loadPlayers();
 			dealCards();
+
+			updateOccupiedCells();
 		} catch (FileNotFoundException | BadConfigFormatException e) {
 			System.err.println("Unable to initialize board: " + e.getMessage());
 		}
@@ -653,6 +666,10 @@ public class Board {
 			Card disprovingCard = currentPlayer.disproveSuggestion(suggestion);
 
 			if (disprovingCard != null) {
+				lastDisprovingPlayer = currentPlayer;
+
+				// The suggesting player learns the card that disproved the suggestion.
+				suggester.updateSeen(disprovingCard);
 
 				if (suggester.isHuman()) {
 					seenCards.put(disprovingCard, currentPlayer.getColor());
@@ -668,9 +685,8 @@ public class Board {
 
 	// Start the first player's turn.
 	public void startGame() {
-		
-		
-		if (players.isEmpty()) {
+
+		if (players.isEmpty() || gameOver) {
 			return;
 		}
 
@@ -689,6 +705,10 @@ public class Board {
 
 	// Advance to the next player.
 	public void nextPlayer() {
+
+		if (gameOver) {
+			return;
+		}
 
 		if (currentPlayerIndex < 0) {
 			startGame();
@@ -718,6 +738,10 @@ public class Board {
 	// Process the current player's turn.
 	private void processCurrentTurn() {
 
+		if (gameOver) {
+			return;
+		}
+
 		Player currentPlayer = players.get(currentPlayerIndex);
 
 		// Roll the die.
@@ -728,22 +752,47 @@ public class Board {
 			controlPanel.setTurn(currentPlayer, roll);
 		}
 
+		// Check whether the computer should make an accusation.
+		if (currentPlayer instanceof ComputerPlayer) {
+
+			ComputerPlayer computer = (ComputerPlayer) currentPlayer;
+
+			if (computer.getPendingAccusation() != null) {
+
+				Solution accusation = computer.getPendingAccusation();
+
+				computer.setPendingAccusation(null);
+
+				finishAccusation(currentPlayer, accusation);
+				return;
+			}
+		}
+
 		// Calculate the possible movement targets.
 		calcTargets(currentPlayer.getLocation(), roll);
-		
+
+		// A player moved by suggestion may choose to stay in the room.
+		if (currentPlayer.wasMovedBySuggestion() && currentPlayer.getLocation() != null
+				&& currentPlayer.getLocation().isRoom()) {
+
+			targets.add(currentPlayer.getLocation());
+		}
+
 		// Highlight all possible targets.
 		updateTargetHighlights();
 
 		// Handle the human player's turn.
 		if (currentPlayer.isHuman()) {
 
-			humanTurnFinished = false;
+			humanTurnFinished = targets.isEmpty();
+			humanHasMovedThisTurn = false;
 
 			if (targets.isEmpty()) {
-				humanTurnFinished = true;
+
 				clearTargetHighlights();
 
-				JOptionPane.showMessageDialog(boardPanel, "There are no available moves. Press NEXT! to continue.");
+				JOptionPane.showMessageDialog(boardPanel,
+						"There are no available moves. You may still make an accusation or press NEXT!");
 			}
 
 		}
@@ -760,12 +809,26 @@ public class Board {
 				BoardCell selectedTarget = computer.selectTarget(targets);
 
 				if (selectedTarget != null) {
-					movePlayer(currentPlayer, selectedTarget);
-				}
-			}
 
-			// Clear the highlights after the computer moves.
-			clearTargetHighlights();
+					movePlayer(currentPlayer, selectedTarget);
+
+					// Remove the movement highlights.
+					clearTargetHighlights();
+
+					// Make a suggestion if the computer entered or stayed in a room.
+					if (selectedTarget.isRoom()) {
+
+						Solution suggestion = computer.createSuggestion();
+
+						if (suggestion != null) {
+							processSuggestion(currentPlayer, suggestion);
+						}
+					}
+				}
+
+			} else {
+				clearTargetHighlights();
+			}
 		}
 
 		// Redraw the board.
@@ -785,7 +848,7 @@ public class Board {
 
 		for (BoardCell cell : targets) {
 			cell.setTarget(true);
-			
+
 		}
 	}
 
@@ -800,44 +863,150 @@ public class Board {
 
 		targets.clear();
 	}
-	
+
 	// Move a player to a selected board cell.
 	private void movePlayer(Player player, BoardCell destination) {
 
-	    if (destination == null) {
-	        return;
-	    }
+		if (destination == null) {
+			return;
+		}
 
-	    player.setLocation(destination);
+		player.setLocation(destination);
 
-	    // Update which walkway cells are occupied.
-	    updateOccupiedCells();
+		player.setMovedBySuggestion(false);
 
-	    // A human player's movement is now finished.
-	    if (player.isHuman()) {
-	        humanTurnFinished = true;
-	    }
+		// Update which walkway cells are occupied.
+		updateOccupiedCells();
+
+		// A human player's movement is now finished.
+		if (player.isHuman()) {
+			humanTurnFinished = true;
+			humanHasMovedThisTurn = true;
+		}
+	}
+
+	// Move the person named in a suggestion to the suggested room.
+	private void moveSuggestedPerson(Solution suggestion) {
+
+		Card personCard = suggestion.getPerson();
+		Card roomCard = suggestion.getRoom();
+
+		Room suggestedRoom = null;
+
+		// Find the room named in the suggestion.
+		for (Room room : roomMap.values()) {
+			if (room.getName().equals(roomCard.getCardName())) {
+				suggestedRoom = room;
+				break;
+			}
+		}
+
+		if (suggestedRoom == null || suggestedRoom.getCenterCell() == null) {
+			return;
+		}
+
+		// Find the player named in the suggestion.
+		for (Player player : players) {
+
+			if (player.getName().equals(personCard.getCardName())) {
+
+				player.setLocation(suggestedRoom.getCenterCell());
+
+				// Allow this player to stay in the room on their next turn.
+				player.setMovedBySuggestion(true);
+
+				break;
+			}
+		}
+
+		updateOccupiedCells();
+
+		if (boardPanel != null) {
+			boardPanel.repaint();
+		}
+	}
+
+	// Process a suggestion and display its result.
+	private void processSuggestion(Player suggester, Solution suggestion) {
+
+		// Move the suggested person to the suggested room.
+		moveSuggestedPerson(suggestion);
+
+		// Check whether another player can disprove the suggestion.
+		int suggestingPlayerIndex = players.indexOf(suggester);
+
+		Card disprovingCard = handleSuggestion(suggestingPlayerIndex, suggestion);
+
+		Player disprovingPlayer = getLastDisprovingPlayer();
+
+		// Display the suggestion in the control panel.
+		String guessText = suggestion.getPerson().getCardName() + ", " + suggestion.getRoom().getCardName() + ", "
+				+ suggestion.getWeapon().getCardName();
+
+		if (controlPanel != null) {
+			controlPanel.setGuess(guessText);
+		}
+
+		// Display the result of the suggestion.
+		String result;
+
+		if (disprovingCard == null) {
+			result = "No new clue";
+		}
+
+		else if (suggester.isHuman()) {
+			result = disprovingPlayer.getName() + " showed " + disprovingCard.getCardName();
+		}
+
+		else {
+			result = "Suggestion disproved by " + disprovingPlayer.getName();
+		}
+
+		if (controlPanel != null) {
+			controlPanel.setGuessResult(result);
+		}
+
+		// If the computer's suggestion was not disproved,
+		// it may have solved the mystery.
+		if (suggester instanceof ComputerPlayer) {
+
+			ComputerPlayer computer = (ComputerPlayer) suggester;
+
+			if (disprovingCard == null && !computer.getHand().contains(suggestion.getRoom())
+					&& !computer.getSeenCards().contains(suggestion.getRoom())) {
+
+				computer.setPendingAccusation(suggestion);
+			} else {
+				computer.setPendingAccusation(null);
+			}
+		}
+
+		refreshKnownCards();
+
+		if (boardPanel != null) {
+			boardPanel.repaint();
+		}
 	}
 
 	// Update the occupied status of the board cells.
 	private void updateOccupiedCells() {
 
-	    // Clear the previous occupied status.
-	    for (int row = 0; row < numRows; row++) {
-	        for (int col = 0; col < numColumns; col++) {
-	            grid[row][col].setOccupied(false);
-	        }
-	    }
+		// Clear the previous occupied status.
+		for (int row = 0; row < numRows; row++) {
+			for (int col = 0; col < numColumns; col++) {
+				grid[row][col].setOccupied(false);
+			}
+		}
 
-	    // Mark the walkway cells occupied by players.
-	    for (Player player : players) {
+		// Mark the walkway cells occupied by players.
+		for (Player player : players) {
 
-	        BoardCell location = player.getLocation();
+			BoardCell location = player.getLocation();
 
-	        if (location != null && !location.isRoom()) {
-	            location.setOccupied(true);
-	        }
-	    }
+			if (location != null && !location.isRoom()) {
+				location.setOccupied(true);
+			}
+		}
 	}
 
 	public Player getHumanPlayer() {
@@ -850,10 +1019,11 @@ public class Board {
 
 		return null;
 	}
+
 	//
 	public void handleBoardClick(int row, int col) {
 
-		if (currentPlayerIndex < 0 || row < 0 || row >= numRows || col < 0 || col >= numColumns) {
+		if (gameOver || currentPlayerIndex < 0 || row < 0 || row >= numRows || col < 0 || col >= numColumns) {
 			return;
 		}
 
@@ -952,10 +1122,15 @@ public class Board {
 	public BoardCell[][] getBoardGrid() {
 		return this.grid;
 	}
+
 	public int getRoll() {
 		return this.roll;
 	}
-	
+
+	public Player getLastDisprovingPlayer() {
+		return this.lastDisprovingPlayer;
+	}
+
 	public void setKnownCardsPanel(KnownCardsPanel panel) {
 		this.knownCardsPanel = panel;
 	}
@@ -967,8 +1142,14 @@ public class Board {
 			knownCardsPanel.refresh(human.getHand(), seenCards);
 		}
 	}
-	//suggestion message dialog
+
+	// suggestion message dialog
 	public void showSuggestionDialog(String roomName) {
+
+		if (gameOver) {
+			return;
+		}
+
 		suggestionDialog suggestion = new suggestionDialog();
 		Set<Card> person = new HashSet<>();
 		Set<Card> weapon = new HashSet<>();
@@ -984,33 +1165,30 @@ public class Board {
 			}
 		}
 
-		suggestion.setPersonWeaponBox(person, weapon);
-		suggestion.setCurrentRoom(roomName);
-		suggestion.showMessage(); 
-
-		if (suggestion.isSubmitted() && roomCard != null) {
-			Solution solution = new Solution(roomCard, suggestion.getSelectedPerson(), suggestion.getSelectedWeapon());
-
-			Card disproving = handleSuggestion(currentPlayerIndex, solution);
-
-			String message;
-			if (disproving == null) {
-				message = "No one could disprove your suggestion.";
-			} else {
-				message = "Your suggestion was disproved with: " + disproving.getCardName();
-			}
-			JOptionPane.showMessageDialog(boardPanel, message);
-			refreshKnownCards();
-		}
-	}
-	//accusation message dialog
-	public void showAccusationDialog() {
-
-		if (currentPlayerIndex < 0) {
+		if (roomCard == null) {
 			return;
 		}
 
-		//only the human player may accuse, and only before finishing their turn
+		suggestion.setPersonWeaponBox(person, weapon);
+		suggestion.setCurrentRoom(roomName);
+		suggestion.showMessage();
+
+		if (suggestion.isSubmitted()) {
+			Solution solution = new Solution(roomCard, suggestion.getSelectedPerson(), suggestion.getSelectedWeapon());
+
+			Player human = players.get(currentPlayerIndex);
+			processSuggestion(human, solution);
+		}
+	}
+
+	// accusation message dialog
+	public void showAccusationDialog() {
+
+		if (gameOver || currentPlayerIndex < 0) {
+			return;
+		}
+
+		// only the human player may accuse, and only before finishing their turn
 		Player current = players.get(currentPlayerIndex);
 		if (!current.isHuman() || humanTurnFinished) {
 			JOptionPane.showMessageDialog(boardPanel, "It is not your turn to make an accusation.");
@@ -1045,23 +1223,46 @@ public class Board {
 		Solution accusation = new Solution(accus.getSelectedRoom(), accus.getSelectedPerson(),
 				accus.getSelectedWeapon());
 
-		String solutionText = answer.getPerson().getCardName() + " with the " + answer.getWeapon().getCardName()
-				+ " in the " + answer.getRoom().getCardName();
+		finishAccusation(current, accusation);
+	}
 
-		if (checkAccusation(accusation)) {
-			JOptionPane.showMessageDialog(boardPanel, "Correct! You win!\nThe solution was " + solutionText + ".");
-		} else {
-			JOptionPane.showMessageDialog(boardPanel,
-					"Incorrect. You lose.\nThe solution was " + solutionText + ".");
+	// Check an accusation and end the game.
+	private void finishAccusation(Player accuser, Solution accusation) {
+
+		boolean correct = checkAccusation(accusation);
+
+		String accusationText = accusation.getPerson().getCardName() + " in the " + accusation.getRoom().getCardName()
+				+ " with the " + accusation.getWeapon().getCardName();
+
+		String message;
+
+		if (correct) {
+			message = accuser.getName() + " accused " + accusationText + ".\nCorrect! You win!";
 		}
 
-		//the game is over either way, so the human's turn is finished
+		else {
+			message = accuser.getName() + " accused " + accusationText + ".\nIncorrect! You lose.";
+		}
+
+		// Display the result and reveal the actual solution.
+		String answerText = "\nThe solution was " + answer.getPerson().getCardName() + " in the "
+				+ answer.getRoom().getCardName() + " with the " + answer.getWeapon().getCardName() + ".";
+
+		JOptionPane.showMessageDialog(boardPanel, message + answerText);
+
+		// End the game.
+		gameOver = true;
 		humanTurnFinished = true;
+
 		clearTargetHighlights();
+
+		if (controlPanel != null) {
+			controlPanel.setGameOver();
+		}
 
 		if (boardPanel != null) {
 			boardPanel.repaint();
 		}
 	}
-	
+
 }

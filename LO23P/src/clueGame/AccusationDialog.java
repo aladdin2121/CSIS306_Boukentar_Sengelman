@@ -1,3 +1,4 @@
+package clueGame;
 
 /*
  * Class: AccusationDialog
@@ -23,7 +24,7 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-	
+
 public class AccusationDialog extends JDialog {
 
 	private JPanel accusationPanel;
@@ -64,6 +65,7 @@ public class AccusationDialog extends JDialog {
 		cancel.addActionListener(e -> dispose());
 
 		setModal(true);
+		setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 
 		accusationPanel = new JPanel(new GridLayout(4, 2));
 		accusationPanel.add(room);
@@ -113,7 +115,6 @@ public class AccusationDialog extends JDialog {
 		return (Card) weaponBox.getSelectedItem();
 	}
 
-	
 	public void setMessage() {
 		pack();
 		setLocationRelativeTo(null);

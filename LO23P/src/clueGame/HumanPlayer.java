@@ -1,3 +1,5 @@
+package clueGame;
+
 /*
  * Class: HumanPlayer
  *

@@ -1,3 +1,5 @@
+package clueGame;
+
 
 /*
  * Class: GameControlPanel
@@ -147,6 +149,11 @@ public class GameControlPanel extends JPanel {
 	// Update the guess result textfield.
 	public void setGuessResult(String string) {
 		guessResultTextField.setText(string);
+	}
+	
+	public void setGameOver() {
+	    makeAccus.setEnabled(false);
+	    next.setEnabled(false);
 	}
 
 	/**
