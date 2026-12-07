@@ -972,7 +972,8 @@ public class Board {
 
 			ComputerPlayer computer = (ComputerPlayer) suggester;
 
-			if (disprovingCard == null && !computer.getHand().contains(suggestion.getRoom())) {
+			if (disprovingCard == null && !computer.getHand().contains(suggestion.getRoom())
+					&& !computer.getSeenCards().contains(suggestion.getRoom())) {
 
 				computer.setPendingAccusation(suggestion);
 			} else {

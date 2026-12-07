@@ -68,6 +68,7 @@ public class suggestionDialog extends JDialog {
 	
 	
 	setModal(true);
+	setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 	
 	
 		
@@ -115,7 +116,7 @@ public class suggestionDialog extends JDialog {
         return (Card) weaponBox.getSelectedItem();
     }
     public String getCurrentRoom() {
-    	return currentRoomField.getSelectedText();
+    	return currentRoomField.getText();
     }
 
 	public void showMessage() {
