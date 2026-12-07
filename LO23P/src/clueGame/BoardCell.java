@@ -185,7 +185,7 @@ public class BoardCell {
 
 		// Highlight cells that are possible movement targets.
 		if (isTarget()) {
-			g.setColor(Color.GREEN);
+			g.setColor(Color.PINK);
 			g.setStroke(new BasicStroke(2));
 
 			g.drawRect(x + 2, y + 2, cellSize - 4, cellSize - 4);

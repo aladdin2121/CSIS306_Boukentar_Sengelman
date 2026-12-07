@@ -27,10 +27,13 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
 import java.awt.Color;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Random;
 import javax.swing.JOptionPane;
+import javax.swing.Timer;
 
 public class Board {
 
@@ -731,8 +734,10 @@ public class Board {
 		if (currentPlayerIndex >= players.size()) {
 			currentPlayerIndex = 0;
 		}
-
+		
+		
 		processCurrentTurn();
+		
 	}
 
 	// Process the current player's turn.
@@ -1236,12 +1241,20 @@ public class Board {
 
 		String message;
 
-		if (correct) {
-			message = accuser.getName() + " accused " + accusationText + ".\nCorrect! You win!";
-		}
-
-		else {
-			message = accuser.getName() + " accused " + accusationText + ".\nIncorrect! You lose.";
+		if (accuser.isHuman()) {
+		    if (correct) {
+		        message = "You accused " + accusationText + ".\nCorrect! You win!";
+		    } else {
+		        message = "You accused " + accusationText + ".\nIncorrect! You lose.";
+		    }
+		} else {
+		    if (correct) {
+		        message = accuser.getName() + " accused " + accusationText
+		                + ".\nCorrect! " + accuser.getName() + " wins. You lose!";
+		    } else {
+		        message = accuser.getName() + " accused " + accusationText
+		                + ".\nIncorrect! " + accuser.getName() + " is out of the game.";
+		    }
 		}
 
 		// Display the result and reveal the actual solution.

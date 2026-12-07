@@ -29,6 +29,10 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import javax.swing.JPanel;
 
@@ -116,13 +120,35 @@ public class BoardPanel extends JPanel {
 
 		// Draw room names after all cells have been drawn.
 		drawRoomNames(g2, cellSize, xOffset, yOffset);
-
+		
 		// Draw the players after the cells and room names.
-		for (Player player : board.getPlayers()) {
-
+		/*for (Player player : board.getPlayers()) {
+			
 			if (player.getLocation() != null) {
 				player.draw(g2, cellSize, xOffset, yOffset);
 			}
+		}*/
+		//check if players already exist on a spot, if they do add them to a list
+		Map<BoardCell, List<Player>> playersByLocation = new HashMap<>();
+
+		for (Player player : board.getPlayers()) {
+
+		    if (player.getLocation() != null) {
+		        BoardCell location = player.getLocation();
+		        playersByLocation.putIfAbsent(location, new ArrayList<>());
+		        playersByLocation.get(location).add(player);
+		    }
+		}
+
+		//draw players sharing the same cell.
+		for (List<Player> players : playersByLocation.values()) {
+
+		    if (players.size() == 1) {
+		        players.get(0).draw(g2, cellSize, xOffset, yOffset);
+
+		    } else {
+		        drawOverlappingPlayers(g2, players, cellSize, xOffset, yOffset);
+		    }
 		}
 
 		g2.dispose();
@@ -150,7 +176,7 @@ public class BoardPanel extends JPanel {
 					int x = xOffset + col * cellSize;
 					int y = yOffset + row * cellSize;
 
-					// Adjust font size based on cell size.
+					//adjust font size based on cell size.
 					int fontSize = Math.max(8, cellSize / 2);
 
 					g.setFont(new Font("Arial", Font.BOLD, fontSize));
@@ -178,5 +204,46 @@ public class BoardPanel extends JPanel {
 	private int getYOffset(int cellSize) {
 	    return (getHeight() - board.getNumRows() * cellSize) / 2;
 	}
+	/*private void drawPlayers(Graphics2D g, List<Player> players, int x, int y, int cellSize) {
+
+		int size = cellSize * 3 / 4;
+
+		int xCenter = x + (cellSize - size) / 2;
+		int yCenter = y + (cellSize - size) / 2;
+
+		if (players.size() == 1) {
+		players.get(0).draw(g, cellSize, getXOffset(cellSize), getYOffset(cellSize));
+		return;
+		}
+
+		//draw the players from back to front so the croissant shapes appear
+		for (int i = players.size() - 1; i >= 0; i--) {
+
+			Player player = players.get(i);
+			g.setColor(player.getColor());
+			int offset = i * (size / 5);
+			g.fillOval(xCenter + offset, yCenter, size, size);
+		}
+	}
+	*/
+	private void drawOverlappingPlayers(Graphics2D g, List<Player> players, int cellSize, int xOffset, int yOffset) {
+
+		// draw players from back to front.
+		for (int i = players.size() - 1; i >= 0; i--) {
+
+			Player player = players.get(i);
+			int size = cellSize * 3 / 4;
+			int offset = i * (size / 5);
+			
+			//use the player's existing location for drawing.
+			int x = xOffset + player.getLocation().getCol() * cellSize + (cellSize - size) / 2 + offset;
+			int y = yOffset + player.getLocation().getRow() * cellSize + (cellSize - size) / 2;
+
+			g.setColor(player.getColor());
+			g.fillOval(x, y, size, size);
+		}
+	}
+	
+	
 
 }
