@@ -121,13 +121,7 @@ public class BoardPanel extends JPanel {
 		// Draw room names after all cells have been drawn.
 		drawRoomNames(g2, cellSize, xOffset, yOffset);
 		
-		// Draw the players after the cells and room names.
-		/*for (Player player : board.getPlayers()) {
-			
-			if (player.getLocation() != null) {
-				player.draw(g2, cellSize, xOffset, yOffset);
-			}
-		}*/
+		
 		//check if players already exist on a spot, if they do add them to a list
 		Map<BoardCell, List<Player>> playersByLocation = new HashMap<>();
 
@@ -204,28 +198,7 @@ public class BoardPanel extends JPanel {
 	private int getYOffset(int cellSize) {
 	    return (getHeight() - board.getNumRows() * cellSize) / 2;
 	}
-	/*private void drawPlayers(Graphics2D g, List<Player> players, int x, int y, int cellSize) {
-
-		int size = cellSize * 3 / 4;
-
-		int xCenter = x + (cellSize - size) / 2;
-		int yCenter = y + (cellSize - size) / 2;
-
-		if (players.size() == 1) {
-		players.get(0).draw(g, cellSize, getXOffset(cellSize), getYOffset(cellSize));
-		return;
-		}
-
-		//draw the players from back to front so the croissant shapes appear
-		for (int i = players.size() - 1; i >= 0; i--) {
-
-			Player player = players.get(i);
-			g.setColor(player.getColor());
-			int offset = i * (size / 5);
-			g.fillOval(xCenter + offset, yCenter, size, size);
-		}
-	}
-	*/
+	
 	private void drawOverlappingPlayers(Graphics2D g, List<Player> players, int cellSize, int xOffset, int yOffset) {
 
 		// draw players from back to front.

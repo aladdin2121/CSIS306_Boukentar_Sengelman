@@ -156,30 +156,6 @@ public class GameControlPanel extends JPanel {
 	    next.setEnabled(false);
 	}
 
-	/**
-	 * Main to test the panel.
-	 *
-	 * @param args
-	 */
-	/*
-	public static void main(String[] args) {
-
-		GameControlPanel panel = new GameControlPanel();
-
-		JFrame frame = new JFrame();
-		frame.setContentPane(panel);
-		frame.setSize(750, 180);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.setVisible(true);
-
-		// Test filling in the data.
-		BoardCell cell = new BoardCell(0, 0);
-
-		panel.setTurn(new ComputerPlayer("Col. Mustard", Color.ORANGE, cell), 5);
-
-		panel.setGuess("I have no guess!");
-		panel.setGuessResult("So you have nothing?");
-	}
-	*/
+	
 
 }

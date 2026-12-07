@@ -52,7 +52,6 @@ public class ClueGame extends JFrame {
 		GameControlPanel controlPanel = new GameControlPanel(board);
 		
 		board.setControlPanel(controlPanel);
-		//controlPanel.setTurn(board.getHumanPlayer(), board.getRoll());
 
 		add(controlPanel, BorderLayout.SOUTH);
 

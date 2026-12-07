@@ -163,57 +163,6 @@ public class KnownCardsPanel extends JPanel {
 		repaint();
 	}
 
-	/**
-	 * Main to test the panel.
-	 *
-	 * @param args
-	 */
-	/*
-	public static void main(String[] args) {
-
-		SwingUtilities.invokeLater(() -> {
-
-			// Create sample cards in the player's hand.
-			List<Card> handCards = new ArrayList<>();
-
-			handCards.add(new Card(CardType.PERSON, "Professor Plum"));
-			handCards.add(new Card(CardType.PERSON, "Miss Scarlett"));
-			handCards.add(new Card(CardType.WEAPON, "Wrench"));
-
-			// Create sample seen cards and their corresponding player colors.
-			Map<Card, Color> seenCards = new HashMap<>();
-
-			seenCards.put(new Card(CardType.PERSON, "Colonel Mustard"), Color.YELLOW);
-
-			seenCards.put(new Card(CardType.PERSON, "Mrs. White"), Color.PINK);
-
-			// Create the known cards panel.
-			KnownCardsPanel panel = new KnownCardsPanel(handCards, seenCards);
-
-			// Create the frame.
-			JFrame frame = new JFrame("Known Cards");
-
-			frame.setContentPane(new JScrollPane(panel));
-			frame.setSize(220, 700);
-			frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-			frame.setVisible(true);
-
-			// Add more cards.
-			seenCards.put(new Card(CardType.ROOM, "Hall"), Color.YELLOW);
-
-			seenCards.put(new Card(CardType.ROOM, "Ballroom"), Color.PINK);
-
-			seenCards.put(new Card(CardType.ROOM, "Kitchen"), Color.GREEN);
-
-			seenCards.put(new Card(CardType.WEAPON, "Lead Pipe"), Color.YELLOW);
-
-			seenCards.put(new Card(CardType.WEAPON, "Dagger"), Color.PINK);
-
-			// Update the panel.
-			panel.refresh(handCards, seenCards);
-
-		});
-	}
-	*/
+	
 
 }
