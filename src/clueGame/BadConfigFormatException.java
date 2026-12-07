@@ -1,3 +1,5 @@
+package clueGame;
+
 
 /*
  * Class: BadConfigFormatException
@@ -14,7 +16,6 @@
  * Sources: None
  */
 
-package clueGame;
 
 public class BadConfigFormatException extends Exception{
 	private static final long serialVersionUID = 1L;

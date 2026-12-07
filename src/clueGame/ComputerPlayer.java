@@ -1,3 +1,5 @@
+package clueGame;
+
 /*
  * Class: ComputerPlayer
  *
@@ -14,8 +16,6 @@
  * Sources: None
  */
 
-package clueGame;
-
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -23,101 +23,109 @@ import java.util.List;
 import java.util.Set;
 
 public class ComputerPlayer extends Player {
+	private Solution pendingAccusation;
 
-    public ComputerPlayer(String name, Color color, BoardCell location) {
-        super(name, color, false, location);
-    }
+	public ComputerPlayer(String name, Color color, BoardCell location) {
+		super(name, color, false, location);
+	}
 
-    // Create a suggestion using the room where the computer is located.
-    public Solution createSuggestion() {
+	// Create a suggestion using the room where the computer is located.
+	public Solution createSuggestion() {
 
-        Board board = Board.getInstance();
+		Board board = Board.getInstance();
 
-        // Find the room where the computer is currently located.
-        Room currentRoom = board.getRoom(getLocation());
+		// Find the room where the computer is currently located.
+		Room currentRoom = board.getRoom(getLocation());
 
-        if (currentRoom == null) {
-            return null;
-        }
+		if (currentRoom == null) {
+			return null;
+		}
 
-        Card roomCard = new Card(CardType.ROOM, currentRoom.getName());
+		Card roomCard = new Card(CardType.ROOM, currentRoom.getName());
 
-        // Find an unseen person and weapon.
-        Card personCard = chooseUnseenCard(CardType.PERSON);
-        Card weaponCard = chooseUnseenCard(CardType.WEAPON);
+		// Find an unseen person and weapon.
+		Card personCard = chooseUnseenCard(CardType.PERSON);
+		Card weaponCard = chooseUnseenCard(CardType.WEAPON);
 
-        if (personCard == null || weaponCard == null) {
-            return null;
-        }
+		if (personCard == null || weaponCard == null) {
+			return null;
+		}
 
-        return new Solution(roomCard, personCard, weaponCard);
-    }
+		return new Solution(roomCard, personCard, weaponCard);
+	}
 
-    // Randomly select a card that is not in the player's hand or seen cards.
-    private Card chooseUnseenCard(CardType type) {
+	// Randomly select a card that is not in the player's hand or seen cards.
+	private Card chooseUnseenCard(CardType type) {
 
-        List<Card> possibleCards = new ArrayList<>();
+		List<Card> possibleCards = new ArrayList<>();
 
-        for (Card card : Board.getInstance().getDeck()) {
+		for (Card card : Board.getInstance().getDeck()) {
 
-            if (card.getType() == type
-                    && !getHand().contains(card)
-                    && !getSeenCards().contains(card)) {
+			if (card.getType() == type && !getHand().contains(card) && !getSeenCards().contains(card)) {
 
-                possibleCards.add(card);
-            }
-        }
+				possibleCards.add(card);
+			}
+		}
 
-        if (possibleCards.isEmpty()) {
-            return null;
-        }
+		if (possibleCards.isEmpty()) {
+			return null;
+		}
 
-        Collections.shuffle(possibleCards);
+		Collections.shuffle(possibleCards);
 
-        return possibleCards.get(0);
-    }
+		return possibleCards.get(0);
+	}
 
-    // Select a movement target, preferring rooms the computer has not seen.
-    public BoardCell selectTarget(Set<BoardCell> targets) {
+	// Select a movement target, preferring rooms the computer has not seen.
+	public BoardCell selectTarget(Set<BoardCell> targets) {
 
-        if (targets == null || targets.isEmpty()) {
-            return null;
-        }
+		if (targets == null || targets.isEmpty()) {
+			return null;
+		}
 
-        List<BoardCell> unseenRooms = new ArrayList<>();
+		List<BoardCell> unseenRooms = new ArrayList<>();
 
-        // Find all available rooms that the computer has not seen.
-        for (BoardCell target : targets) {
+		// Find all available rooms that the computer has not seen.
+		for (BoardCell target : targets) {
 
-            if (target.isRoom()) {
+			if (target.isRoom()) {
 
-                Room room = Board.getInstance().getRoom(target);
+				Room room = Board.getInstance().getRoom(target);
 
-                if (room != null) {
+				if (room != null) {
 
-                    Card roomCard = new Card(CardType.ROOM, room.getName());
+					Card roomCard = new Card(CardType.ROOM, room.getName());
 
-                    if (!getHand().contains(roomCard)
-                            && !getSeenCards().contains(roomCard)) {
+					if (!getHand().contains(roomCard) && !getSeenCards().contains(roomCard)) {
 
-                        unseenRooms.add(target);
-                    }
-                }
-            }
-        }
+						unseenRooms.add(target);
+					}
+				}
+			}
+		}
 
-        // Prefer an unseen room if one is available.
-        if (!unseenRooms.isEmpty()) {
-            Collections.shuffle(unseenRooms);
-            return unseenRooms.get(0);
-        }
+		// Prefer an unseen room if one is available.
+		if (!unseenRooms.isEmpty()) {
+			Collections.shuffle(unseenRooms);
+			return unseenRooms.get(0);
+		}
 
-        // Otherwise, randomly choose from all available targets.
-        List<BoardCell> allTargets = new ArrayList<>(targets);
+		// Otherwise, randomly choose from all available targets.
+		List<BoardCell> allTargets = new ArrayList<>(targets);
 
-        Collections.shuffle(allTargets);
+		Collections.shuffle(allTargets);
 
-        return allTargets.get(0);
-    }
+		return allTargets.get(0);
+	}
+
+	// Store a suggestion that should become an accusation on the next turn.
+	public void setPendingAccusation(Solution accusation) {
+		this.pendingAccusation = accusation;
+	}
+
+	// Return the accusation the computer is waiting to make.
+	public Solution getPendingAccusation() {
+		return this.pendingAccusation;
+	}
 
 }

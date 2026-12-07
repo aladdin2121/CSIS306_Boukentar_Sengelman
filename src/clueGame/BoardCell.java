@@ -1,3 +1,5 @@
+package clueGame;
+
 
 /*
  * Class: BoardCell
@@ -16,7 +18,7 @@
  * Sources: None
  */
 
-package clueGame;
+
 
 import java.awt.BasicStroke;
 import java.awt.Color;

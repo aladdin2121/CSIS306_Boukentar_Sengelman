@@ -1,3 +1,5 @@
+package clueGame;
+
 /*
  * Class: HumanPlayer
  *
@@ -14,7 +16,7 @@
  * Sources: None
  */
 
-package clueGame;
+
 
 import java.awt.Color;
 

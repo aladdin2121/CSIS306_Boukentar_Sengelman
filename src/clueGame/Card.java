@@ -1,3 +1,6 @@
+package clueGame;
+
+
 /*
  * Class: Card
  * 
@@ -14,7 +17,7 @@
  * Sources: None
  */
 
-package clueGame;
+
 
 import java.util.Objects;
 
@@ -56,4 +59,9 @@ public class Card {
 		return Objects.hash(this.cardName, this.type);
 	}
 
+	@Override
+	public String toString() {
+		return cardName;
+	}
+	
 }

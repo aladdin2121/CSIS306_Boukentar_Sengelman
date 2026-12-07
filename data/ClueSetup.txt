@@ -12,7 +12,7 @@ Room, Hall, H
 Space, Unused, X
 Space, Walkway, W
 // people
-Person, Professor Plum, Pink, Human, 0, 5
+Person, Professor Plum, Pink, Human, 0, 6
 Person, Miss Scarlett, Red, Com, 0, 13
 Person, Colonel Mustard, Yellow, com, 7, 23
 Person, Mrs. White, White, com, 19, 23

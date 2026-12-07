@@ -1,3 +1,6 @@
+package clueGame;
+
+
 /*
  * Class: CardType
  * 
@@ -14,9 +17,10 @@
  * Sources: None
  */
 
-package clueGame;
+
 
 public enum CardType {
 	ROOM, PERSON, WEAPON
 
 }
+

@@ -1,3 +1,5 @@
+package clueGame;
+
 
 /*
  * Class: KnownCardsPanel
@@ -17,7 +19,7 @@
  * Sources: None
  */
 
-package clueGame;
+
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -166,6 +168,7 @@ public class KnownCardsPanel extends JPanel {
 	 *
 	 * @param args
 	 */
+	/*
 	public static void main(String[] args) {
 
 		SwingUtilities.invokeLater(() -> {
@@ -211,5 +214,6 @@ public class KnownCardsPanel extends JPanel {
 
 		});
 	}
+	*/
 
 }

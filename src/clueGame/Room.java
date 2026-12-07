@@ -1,3 +1,5 @@
+package clueGame;
+
 /*
  * Class: Room
  * 
@@ -14,9 +16,10 @@
  * Sources: None
  */
 
-package clueGame;
 
 public class Room {
+
+	
 
 	private String name;
 	private BoardCell centerCell;
@@ -44,5 +47,9 @@ public class Room {
 
 	public void setLabelCell(BoardCell labelCell) {
 		this.labelCell = labelCell;
+	}
+	@Override
+	public String toString() {
+		return name;
 	}
 }

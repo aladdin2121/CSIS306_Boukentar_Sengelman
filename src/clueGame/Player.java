@@ -1,3 +1,5 @@
+package clueGame;
+
 /*
  * Class: Player
  * 
@@ -15,8 +17,6 @@
  * Sources: None
  */
 
-package clueGame;
-
 import java.awt.Color;
 import java.util.HashSet;
 import java.util.Set;
@@ -29,6 +29,7 @@ public abstract class Player {
 	private String name;
 	private Color color;
 	private boolean isHuman;
+	private boolean movedBySuggestion = false;
 	private BoardCell location;
 	private Set<Card> hand;
 	private Set<Card> seenCards = new HashSet<>();
@@ -45,38 +46,48 @@ public abstract class Player {
 	// Check whether the player can disprove a suggestion.
 	public Card disproveSuggestion(Solution suggestion) {
 
-	    if (suggestion == null) {
-	        return null;
-	    }
+		if (suggestion == null) {
+			return null;
+		}
 
-	    List<Card> matchingCards = new ArrayList<>();
+		List<Card> matchingCards = new ArrayList<>();
 
-	    // Find all cards in the player's hand that match the suggestion.
-	    for (Card card : hand) {
-	        if (suggestion.getSolution().contains(card)) {
-	            matchingCards.add(card);
-	        }
-	    }
+		// Find all cards in the player's hand that match the suggestion.
+		for (Card card : hand) {
+			if (suggestion.getSolution().contains(card)) {
+				matchingCards.add(card);
+			}
+		}
 
-	    // Return null if no cards match.
-	    if (matchingCards.isEmpty()) {
-	        return null;
-	    }
+		// Return null if no cards match.
+		if (matchingCards.isEmpty()) {
+			return null;
+		}
 
-	    // Randomly select a card if multiple cards match.
-	    Collections.shuffle(matchingCards);
+		// Randomly select a card if multiple cards match.
+		Collections.shuffle(matchingCards);
 
-	    return matchingCards.get(0);
+		return matchingCards.get(0);
 	}
 
 	// Add a card to the player's seen cards.
 	public void updateSeen(Card card) {
-	    seenCards.add(card);
+		seenCards.add(card);
+	}
+
+	// Set whether the player was moved by a suggestion.
+	public void setMovedBySuggestion(boolean moved) {
+		this.movedBySuggestion = moved;
+	}
+
+	// Return whether the player was moved by a suggestion.
+	public boolean wasMovedBySuggestion() {
+		return this.movedBySuggestion;
 	}
 
 	// Return all cards the player has seen.
 	public Set<Card> getSeenCards() {
-	    return seenCards;
+		return seenCards;
 	}
 
 	public String getName() {
@@ -114,23 +125,21 @@ public abstract class Player {
 	// Draw the player at their current location on the board.
 	public void draw(Graphics2D g, int cellSize, int xOffset, int yOffset) {
 
-	    if (location == null) {
-	        return;
-	    }
+		if (location == null) {
+			return;
+		}
 
-	    int diameter = cellSize * 3 / 4;
+		int diameter = cellSize * 3 / 4;
 
-	    int x = xOffset + location.getCol() * cellSize
-	            + (cellSize - diameter) / 2;
+		int x = xOffset + location.getCol() * cellSize + (cellSize - diameter) / 2;
 
-	    int y = yOffset + location.getRow() * cellSize
-	            + (cellSize - diameter) / 2;
+		int y = yOffset + location.getRow() * cellSize + (cellSize - diameter) / 2;
 
-	    g.setColor(color);
-	    g.fillOval(x, y, diameter, diameter);
+		g.setColor(color);
+		g.fillOval(x, y, diameter, diameter);
 
-	    // Draw a black outline around the player.
-	    g.setColor(Color.BLACK);
-	    g.drawOval(x, y, diameter, diameter);
+		// Draw a black outline around the player.
+		g.setColor(Color.BLACK);
+		g.drawOval(x, y, diameter, diameter);
 	}
 }
