@@ -1,0 +1,488 @@
+commit 48378814f00ca5a86917ee78d1fbf86c45a5372f
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Mon Dec 7 13:47:15 2026 -0700
+
+    deleted commented out methods, and lines of code, and unsed methods vaiables
+
+commit 878bf94c280c720c2a0c72434bbcbc5c2a45d28d
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sun Dec 6 23:01:27 2026 -0700
+
+    changed finishAccusation by adding new if else statement that correctly shows the message when the other players win. changed BoardPanel by adding drawOverlappingPlayers method and adding new section paint method to check and draw overlapping player
+
+commit a9187614330c2c534bd49377ae689b25598db44c
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Sun Dec 6 19:58:39 2026 -0700
+
+    reformatted file layout
+
+commit ff83d8c6318e13e06c6178e33d4f1c5a1071111c
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Sun Dec 6 19:52:53 2026 -0700
+
+    Final bug fixes
+
+commit 6a22fd97d02c9fa2f8f95b78b1d13ea612230e8e
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Sun Dec 6 19:26:23 2026 -0700
+
+    Finished ClueGame, added moveng player during suggestion and let computer player know when to make accusations
+
+commit b8257352011cbd18388931958cce84ddb40fe992
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sun Dec 6 00:13:34 2026 -0700
+
+    added global variable knownCardsPanel and seenCards in board.java, added 2 methods in board.java setKnownCadsPanel and refreshKnownCards, updated initialize method in board.java to clear seenCards and to call dealCards(), updated handleSuggestion in board.java and updated showSuggestionDialog in board.java to call refreshKnownCards(), finally added setKnownCardsPanel call from clueGame.java
+
+commit 1c131240c2d2217354705ef1322685337f203bc7
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sat Dec 5 23:39:34 2026 -0700
+
+    changed suggestionDialog.java, accusationDialog.java, showAccusationDialog() and showSuggestionDialog() methods in board.java. Now both dialog are functional and handle submit and show appropriete message
+
+commit 565556c3dd965a2f3afcfdd3b941c9815e40a841
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sat Dec 5 23:07:27 2026 -0700
+
+    added accusationDialog.java, added showAccusationDialog() in board.java, added toString mothod to room.java, and added button listenner to gameControlPanel.java for make accusation button
+
+commit 256c46b559c9fab7f8c6172055203d66bca9f742
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Nov 27 15:24:19 2026 -0700
+
+    created suggestionDialog.java, all its components are working except for submit. Also, created a method in board.java that hadles it. The method showSuggestionDialog is called in handleBoardClick
+
+commit eba3cc26c1c025426d7bc3609ee65a7a8a7014c7
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sun Nov 22 23:54:56 2026 -0700
+
+    added dialog box, added actionlistener and mouselistener, set up next button, and code in case the we click outside or somewhere not valid
+
+commit 9d6540e5c5f396a441b8b1116792a105e7dc952a
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Sun Nov 22 19:21:42 2026 -0700
+
+    fixed file layout
+
+commit cef624f44c5aab7291fc3a389504744f136f0fb0
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Sun Nov 22 19:19:42 2026 -0700
+
+    wrote player movement, next button pressing, and player turn processing
+
+commit 02121ea693f3da81881394b1eb5124b86961ef20
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Fri Nov 20 21:40:08 2026 -0700
+
+    finished LO20A and implemented incomplete stubs
+
+commit 8e885d534abde783697b5d47dfdb9c5c188bfc2c
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Nov 20 18:54:35 2026 -0700
+
+    created code to load the board and the players
+
+commit 79d94148583f3c079e634a716aff488db101676f
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Nov 20 12:36:46 2026 -0700
+
+    created the main frame including ClueGame.java, and BoardPanel.java
+
+commit 6c97b32d448fbd3140fd527ca1f1d1a5e6d49ad0
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Mon Nov 16 00:42:13 2026 -0700
+
+    created refresh method that updates the panels and refresh the screen in KnownCardsPanel.java
+
+commit 90a57f9ca24c4a87e6c8c08e7d85fa969ff0445e
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Sun Nov 15 12:55:17 2026 -0700
+
+    made KnownCardsPanel and created the layout
+
+commit 3fb4c0f8b936584c6caa082d5690f49ba83002a3
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Sun Nov 15 00:11:43 2026 -0700
+
+    fixed button colors
+
+commit beb72bbcec313de645da7ba807e69c45ab4b4a0b
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Thu Nov 12 01:15:03 2026 -0700
+
+    created 1st worknig version
+
+commit c17808b645ad7c12a2b8941e52125ae534ed96cf
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Mon Nov 9 22:40:41 2026 -0700
+
+    added body to createSuggestion(), and selectTarget() in ComputerPlayer.java. All tests in ComputerAITest passed
+
+commit f6a6dc12cb13089bdc1da2d699672a5b1d6c8fec
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Mon Nov 9 21:59:15 2026 -0700
+
+    added body to handleSuggestion() in board.java now all the tests in GameSolutionTest pass
+
+commit 34e791a54dce34074ca28a98118a4261eb632edf
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Mon Nov 9 21:32:11 2026 -0700
+
+    added body to disproveSuggestion() in Player.java. now all tests in GameSolutionTest pass except testHandleSuggestionOnlySuggestingPlayerCan(), testHandleSuggestionSkipsPlayersWithouMatch(), testHandleSuggetionPlayerOrder(), and testHandleSuggestionHumanCanSisprove()
+
+commit 1474124508e75f6173617847e18c07efb8ce7131
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Mon Nov 9 21:09:18 2026 -0700
+
+    updated checkAccusation() in board.java now testCheckAccusationwrongroom(), testCHeckAccusationCorrect(), testCheckAccusationWrongPerson(), and testCheckAccusationWrongWeapon() pass in GameSolutionTest
+
+commit 932d97c26fa6da70ac487bd36aa131833373cc8f
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Mon Nov 9 17:10:55 2026 -0700
+
+    Added failing stubs
+
+commit 3cc5000d81fed804cae022620489d79a5e74e950
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Mon Nov 9 13:45:20 2026 -0700
+
+    wrote tests for 17A
+
+commit ee9c3829f6648380286f2109289d83e2a497259b
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Fri Nov 6 20:59:50 2026 -0700
+
+    updated setup txt
+
+commit c50bf91a6a424ed999fc73b7b953aa5f47d361f7
+Merge: d31876f ea9e9dc
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Fri Nov 6 20:28:30 2026 -0700
+
+    finished LO16A
+
+commit d31876fd5608935ccbca44fc3967c1cc95749321
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Fri Nov 6 20:25:32 2026 -0700
+
+    finished LO16A
+
+commit ea9e9dc11c4bd6ee04a4594461a1613c275b4981
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Nov 6 20:22:18 2026 -0700
+
+    fixed logic problem in setting up deck and solution, now testDeck passes
+
+commit 02dc5f6a60d347aafe665a5f0eb7d93cec86105d
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Nov 6 20:13:36 2026 -0700
+
+    added code that sets up answer in board.java
+
+commit 3cc7b0ea0fb151ddfa4f600c1daf771afa5a3d38
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Nov 6 19:43:07 2026 -0700
+
+    changed code inside board.java, player.java, and Cluesetup.txt to fix few minor syntax problems
+
+commit de32345dad42d6056a81cde429457d4c3f4f3c5e
+Merge: edc0b86 dcbb485
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Nov 6 18:42:24 2026 -0700
+
+    Merge branch 'main' of https://github.com/aladdin2121/CSIS306_Boukentar_Sengelman
+    updated Cluesetup.txt, added break into swithc statement, and added @override hashcode in Card.java
+
+commit edc0b865626f57953d470ffd3c85204f500e9bcb
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Nov 6 18:41:48 2026 -0700
+
+    added break in switch statement that switch (player) in setupconfig, and fixed type in ClueSetup.txt, and added @override hashcode in Card.java
+
+commit dcbb48542dd85c761c41e391c9a28a20e9e2b7c4
+Merge: 90ac776 0b6c8b0
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Fri Nov 6 18:04:45 2026 -0700
+
+    Merge branch 'main' of https://github.com/aladdin2121/CSIS306_Boukentar_Sengelman
+
+commit 90ac7766a6fd0f273624378a2b9772ef584a7c9a
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Fri Nov 6 18:04:18 2026 -0700
+
+    rewrote LO16A test
+
+commit 0b6c8b0ae9119dbd02dd05cd1911f1403e31affa
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Nov 6 17:28:41 2026 -0700
+
+    fixed syntax errors in GameSetupTests.java, added variables for deck, solution, and players to Board.java. Now, GameSetupTests.java runs but the tests fail
+
+commit 00f8678a4de232248db141eae6ecb01d23a0f85d
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Nov 6 02:00:06 2026 -0700
+
+    created Card.java, Player.java, Solution.java, CardType.java and fixed few syntax errors in GameSetupTests.java
+
+commit 31cca31a73dd65e1258dcbb5a2b954c8247b72e7
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Thu Nov 5 01:31:56 2026 -0700
+
+    craeted GameSetupTests.java and created tests for human and coms setup, deck set up, and answer set up. Also, updated clueSetup.txt to include players and weapons
+
+commit 8d28a72a8e6e58557d3df95e90d7a2509738e04d
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Wed Nov 4 10:21:29 2026 -0700
+
+    Initialised Bools in BoardCell to false by default, created an isEmpty bool to check if a cell is marked with an X
+
+commit b37ce02984be28a28a73e890e1cad38c22bacfbd
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Mon Nov 2 23:39:55 2026 -0700
+
+    deleted an initialization of direction to NONE inside loadLayoutConfig in Board.java. We already set direction to NONE by default in BoardCell.java
+
+commit 516aa50b44c643e9ffc01b493a2d9f5a6878ea6e
+Merge: 51788a4 dae7aa0
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Mon Nov 2 23:29:18 2026 -0700
+
+    Merge branch 'main' of https://github.com/aladdin2121/CSIS306_Boukentar_Sengelman
+    
+    merge new version that has text classes
+
+commit 51788a4348764c696fe66ab193d465c5342d1fc7
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Mon Nov 2 23:27:53 2026 -0700
+
+    in all the classes, I added this to the variables
+
+commit dae7aa0663beb9bee73375bf3ce95a5ad90cb87d
+Merge: aaa8855 293d347
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Mon Nov 2 23:22:34 2026 -0700
+
+    Merge branch 'main' of https://github.com/aladdin2121/CSIS306_Boukentar_Sengelman
+
+commit aaa885580d0e12d41a58e8013f6466e608287fe7
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Mon Nov 2 23:21:57 2026 -0700
+
+    file location issue
+
+commit 293d3475e081169841320e529e539360642c8e35
+Merge: ea4c7e9 e517928
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Mon Nov 2 23:11:07 2026 -0700
+
+    resolved merge conflict
+
+commit ea4c7e9892c352e89487ba59676cc7cf4c75e8df
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Mon Nov 2 22:59:53 2026 -0700
+
+    renamed walkway method to a more descriptive method called walWayAdjCalc, and inside the else if statement for doorway adjacency calculation took off walkWayAdjCalc from each else if statement and put one method call outside all the else if statements
+
+commit e517928c967c36527de61a73011e9cf08cc2c916
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Sun Nov 1 20:41:01 2026 -0700
+
+    finished board.java and fixed it to run other tests correctly again
+
+commit f1318f4a55d3309bb09f7c1c8f17d1d18f87e069
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Sun Nov 1 20:38:59 2026 -0700
+
+    wrote BoardAdjTargetTest
+
+commit 4c705fdefbecf8714bfb498094b36af99c072005
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sun Nov 1 02:40:12 2026 -0700
+
+    added a condition that checks if the cell is not a room to findTargets() in Board.java. Now all the tests in BoardAdjTargetTest306 passes)
+
+commit a36175c8586a723187812900a5263c071b415d24
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sun Nov 1 02:06:17 2026 -0700
+
+    fixed logic in isDoor condition in calcAdjacencies and now all tests passed except testTargetOccupied
+
+commit 29d5ae2cda2708087e20ef27083f8f98e13855e9
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sun Nov 1 01:59:51 2026 -0700
+
+    changed logic inside calcAdjacencies and refactored a chunk of code and created a new method walkWay(). now testTargetAtDoor, testTargetsInDiningRoom, testTargetsInKetchen tests all passed. total only testAdjacencyDoor, testTargetsOccupied, and tetTargetsInWalkways1 remain
+
+commit ec15cf35b6ef7f1f655d54875f83badc272680c1
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sun Nov 1 01:27:33 2026 -0700
+
+    fixed logical problem in calcAdjacencies and now testAdjacenciesRooms test passes
+
+commit 5e9ec83c7e420b199fa7297c4797c36dab1af661
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sun Nov 1 01:06:49 2026 -0700
+
+    added body to calcAdjacencies to deal with the cases of: doorway, secret passage, room center, and walkways. 2 tests passed: testAdjacencyWalkways and testTargetsInWalkway2
+
+commit 9262058080e596a4dfc7144deada0f65729a46c6
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sat Oct 31 23:47:49 2026 -0600
+
+    added a boolean isSecretPass to CellBoard.java with a getter
+
+commit 94f9f7c413f2c57888265c068b7e781ab0567f49
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sat Oct 31 23:11:19 2026 -0600
+
+    added header to each class, and created getAdjList in Board.java
+
+commit 63ed4f0fb51f3fa8b77a611e38f499220a755496
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sat Oct 31 11:35:41 2026 -0600
+
+    create empty BoardAdjTargetTest.java and created the envirnemnt for the project
+
+commit cc68a5030b1362eade1b286d45cd4bc06977fe0a
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Fri Oct 23 21:55:12 2026 -0600
+
+    Finished off the code and got tests to work. Refactored parts of the code to be more readable. Reworked and simplified the file layout of the project.
+
+commit 9caeec06dfae0b27577521c7bfccb6960077fe50
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Oct 23 20:20:48 2026 -0600
+
+    added room object to cellBoard.java added setter and getter, changer getRoom(boardcell in board.java, and changed the body of (if(roomMp.containskey)) in layoutconfig. Now the code passes most of test5 in fileInitTest. Not secret passages
+
+commit b66b68ddf9bb194c0b188b8b1ab2283845611c17
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Oct 23 20:00:37 2026 -0600
+
+    refactored room to roomMap in Board.java
+
+commit 948c8e5ed40174918fcb6605a6e9cc74e5fc079a
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Oct 23 19:57:19 2026 -0600
+
+    corrected && operator in getRoom(BoardCell) in Board.java
+
+commit ab973697725729f75b3b481c588374cf8a14edc8
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Oct 23 19:49:48 2026 -0600
+
+    created isroomcenter(), isLabel() in boardCell.java, created getName(boarCell) that overloads getName(char) in board.java, created getcentercell() and getlabelcell() and setter in room.java. added all boolean variable to the constructor in oardcell.java to be by default false
+
+commit 70395113085356b7dfba89b38d8d4d829d2a5b9d
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Oct 23 16:22:04 2026 -0600
+
+    updated layoutconfig method in Board.java to set doorDirection to none the cell isnot a door. the code passed the 4th test in fileinittest
+
+commit a4c068e916b75e990843aba62b14c7627864d939
+Author: aladdin2121 <148940370+aladdin2121@users.noreply.github.com>
+Date:   Fri Oct 23 16:18:17 2026 -0600
+
+    Add files via upload
+    
+    .csv file, .txt, and the excel files
+
+commit 12f519059322f7a2f2da83678cc6af1f3d15e800
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Oct 23 03:57:41 2026 -0600
+
+    added body to layOutConfig in Board.java. Now fourDoorDirection test pass
+
+commit f4e42ab38ea21918c32731b8997364585951fc28
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Oct 23 02:21:38 2026 -0600
+
+    created variables: isdoorway and direction in BoardCall.java and created setter and getters, updated DoorDirection by creating a default constructor and updating toString method to deal with the case when we don't pass a value hence use only NONE, created setUpConfig and layOutConfig to make initialize easy to ready inside Board.java
+
+commit 49886b53b17a656e8722cd2d403c671cc55ab0a7
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Oct 23 00:43:35 2026 -0600
+
+    updated NUM_ROWS and NUM_COLMNS in Board.java. passed testBoardDimensions test
+
+commit ff2eb64ed9ddc7569cae9de195084ffd6289ffc3
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Fri Oct 23 00:38:18 2026 -0600
+
+    changed the constructor for Room.java, and added body to Board.java in getRoom(), initializee(), and setConfig, passed testRoomLabels test
+
+commit 76c17482f4f776c704f1883eecdc7d31217d356a
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Thu Oct 22 22:42:00 2026 -0600
+
+    created enum DoorDirection
+
+commit a5583f363a5e665b205bb6ee4b61713717bf37f8
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Wed Oct 21 21:16:47 2026 -0600
+
+    Stop tracking Eclipse configuration files
+
+commit a41af46f8462bbc7e2f19e4ca1a70fe1134bb2a1
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Wed Oct 21 21:11:21 2026 -0600
+
+    create the project, board class, room class
+
+commit 9d0246e8a85843cc0548e58885eb3fbe8782a23e
+Merge: e63f759 87679c9
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Mon Oct 19 20:44:26 2026 -0600
+
+    Merge branch 'main' of https://github.com/aladdin2121/CSIS306_Boukentar_Sengelman
+
+commit e63f759adac0d6e21d4e519d710d2208e78bb473
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Mon Oct 19 20:43:28 2026 -0600
+
+    Finished off TestBoard.java and fixed broken test for LO12A
+
+commit 87679c97e7cc3b71bd4b0fb9427a91ce2f144a38
+Author: aladdin2121 <148940370+aladdin2121@users.noreply.github.com>
+Date:   Mon Oct 19 12:49:32 2026 -0600
+
+    Add files via upload
+    
+    passed 2 tests
+
+commit d4fbe79197592f3e21b325bf78ff6c58fc3dcc46
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Mon Oct 19 12:46:02 2026 -0600
+
+    adding the files that passed the 2 first tests
+
+commit dd2f4af7b02e50d290ed86b0233c486cb8dee09a
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sun Oct 18 01:42:54 2026 -0600
+
+    cleaning up the repo mess
+
+commit 6fdd2f5d57584054bf5604231c20ffca2860860e
+Author: aladdin2121 <aladdinbouk@gmail.com>
+Date:   Sun Oct 18 01:09:22 2026 -0600
+
+    added final static int ROW and final static int COL to TestBoard.java compared to the last canvas submition. Added body to every method in both TestBoard.java and TestBoardCell.java. created body for calcTargets and added body to the constructor to calculate adj list. Tests passed: testTargetsRoom(), testAdjacency(). Tests left: testTargetsOccupied(), testTargetsNormal(), testTargetsMixed()
+
+commit 7f0c4336997fe3ab5342beadff50cefc196769c3
+Merge: 469af05 db2b24d
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Wed Oct 14 21:35:56 2026 -0600
+
+    Resolved .gitignore issue
+
+commit 469af050227087a25e59a272120a8d1cfc0ecde9
+Author: Sophie Sengelman-Lipps <sophielipps@gmail.com>
+Date:   Wed Oct 14 21:29:47 2026 -0600
+
+    LO11A Tests and dummy classes
+
+commit db2b24dd18df02d94ee8880b7970b04d0769d150
+Author: aladdin2121 <148940370+aladdin2121@users.noreply.github.com>
+Date:   Wed Oct 14 21:09:20 2026 -0600
+
+    Initial commit
